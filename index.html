@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국어 4-2 복습 퀴즈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and clear for 4th graders
+   IDEA a classroom review card: one big question card at a time, with a sticky-note hint
+   PICTURE the question card itself, large, with a 12-dot progress strip above it
+   COLOUR cobalt band, white ground, sunflower hint notes, green right, coral wrong
+   TYPE Jua display + Noto Sans KR text
+   LAYOUT band with title and unit tabs; card centered up to 820px; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1424);--ink:light-dark(#141a2e,#eef1fa);--soft:light-dark(#5a6278,#a9b1c8);--line:light-dark(#dfe3ee,#2a3352);--card:light-dark(#ffffff,#161d33);--band:light-dark(#1f4fd1,#173a9e);--sun:#ffd43b;--note:light-dark(#fff4c2,#3a3212);--noteink:light-dark(#5b4500,#ffe48a);--ok:light-dark(#178a50,#4fd08d);--okbg:light-dark(#e6f6ed,#11301f);--no:light-dark(#d93a3f,#ff7b7f);--nobg:light-dark(#fdecec,#3a1719)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{background:var(--band);color:#fff;padding:22px max(4vw,16px) 0}
+.top{max-width:820px;margin:0 auto}
+h1{font:400 clamp(30px,5vw,42px)/1.05 Jua,"Noto Sans KR",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{margin:0 0 16px;color:#dbe4ff;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:400 17px Jua,"Noto Sans KR",sans-serif;border:0;border-radius:14px 14px 0 0;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:18px max(4vw,16px) 48px}
+.prog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;display:grid;place-items:center}
+.dot.cur{border-color:var(--band);box-shadow:0 0 0 3px color-mix(in srgb,var(--band) 25%,transparent)}
+.dot.ok1{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.ok2{background:var(--sun);border-color:#e0b400;color:#3a2c00}
+.dot.no{background:var(--no);border-color:var(--no);color:#fff}
+.dot.es{background:#7c5cff;border-color:#7c5cff;color:#fff}
+.tally{font-size:14px;color:var(--soft);margin:0 0 14px}
+.tally b{color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,32px);box-shadow:0 6px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.num{font:400 30px/1 Jua,sans-serif;color:var(--band)}
+:root[data-theme=dark] .num{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#8fb0ff}}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--band) 12%,transparent)}
+.q{font-size:clamp(18px,2.4vw,21px);font-weight:500;margin:0 0 16px;line-height:1.55}
+.ex{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:12px;padding:10px 14px;margin:-6px 0 16px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--band)}
+.opt .m{font:400 20px/1.2 Jua,sans-serif;flex:none}
+.opt.bad{border-color:var(--no);background:var(--nobg);text-decoration:line-through;text-decoration-color:var(--no)}
+.opt.good{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.opt:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],textarea{font:16px/1.55 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input[type=text]{flex:1 1 220px;width:auto}
+textarea{min-height:130px;resize:vertical}
+.btn{font:400 18px Jua,"Noto Sans KR",sans-serif;border:0;border-radius:12px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--note);color:var(--noteink);border-left:6px solid var(--sun)}
+.note h3,.res h3{font:400 20px/1.2 Jua,sans-serif;margin:0 0 6px}
+.res{margin-top:16px;border-radius:14px;padding:16px;border:2px solid}
+.res.ok{background:var(--okbg);border-color:var(--ok)}
+.res.no{background:var(--nobg);border-color:var(--no)}
+.res.es{background:color-mix(in srgb,#7c5cff 10%,var(--card));border-color:#7c5cff}
+.res p{margin:6px 0}
+.ans{font-weight:700}
+.pg{font-size:13px;color:var(--soft)}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.checks .i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--line);color:var(--ink)}
+.checks .y .i{background:var(--ok);color:#fff}
+.small{font-size:14px;color:var(--soft)}
+.warn{color:var(--no);font-size:15px;margin:8px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.sum{margin-top:18px;border:2px dashed var(--band);border-radius:18px;padding:16px 18px}
+.sum h2{font:400 24px/1.2 Jua,sans-serif;margin:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0}
+.nums div{background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font:400 28px/1.1 Jua,sans-serif}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-weight:700}
+.who button{font:500 14px "Noto Sans KR",sans-serif;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
+.login{max-width:520px;margin:10px auto}
+.login h2{font:400 28px/1.2 Jua,sans-serif;margin:0 0 6px}
+.lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
+.lrow select,.lrow input{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.lrow input{width:7em}
+.send{margin:12px 0 0;font-weight:700}
+.send.ok{color:var(--ok)}
+.send.no{color:var(--no)}
+@media(max-width:600px){.dot{width:34px;height:34px}.nav .btn{flex:1}}
+</style>
+</head>
+<body>
+<header class="band"><div class="top">
+<h1>국어 4-2 복습 퀴즈</h1>
+<p class="sub">틀려도 괜찮아요. 힌트를 보고 한 번 더 도전한 뒤 정답과 해설을 확인해요.</p>
+<p class="who" id="who" hidden></p>
+<nav class="tabs" id="tabs" role="tablist" aria-label="단원 고르기"></nav>
+</div></header>
+<main>
+<form class="card login" id="login" hidden>
+<h2>누가 풀까요?</h2>
+<p class="small" style="margin-top:0">반과 번호를 쓰면 결과가 선생님께 전달돼요.</p>
+<div class="lrow">
+<label for="lban">반</label><select id="lban"></select>
+<label for="lnum">번호</label><input type="number" id="lnum" min="1" max="40" inputmode="numeric" placeholder="예: 15">
+</div>
+<p class="warn" id="lwarn" hidden>반과 번호를 바르게 써 주세요.</p>
+<button class="btn" style="margin-top:14px">시작하기</button>
+</form>
+<div id="quiz" hidden>
+<div class="prog" id="prog"></div>
+<p class="tally" id="tally"></p>
+<section class="card" id="card" aria-live="polite"></section>
+<div class="nav"><button class="btn ghost" id="prev">← 이전</button><button class="btn" id="next">다음 →</button></div>
+<div id="sum"></div>
+<p class="small" style="margin-top:24px">서술형은 답에 들어간 낱말을 찾아 보는 예상 점수예요. 최종 점수는 선생님이 확인해요. <button class="btn ghost" id="reset" style="font-size:15px;min-height:40px;padding:6px 14px;margin-left:6px">이 단원 처음부터</button></p>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const U=[
+{t:"1단원 비교하며 읽어요",n:"1단원",qs:[
+{k:"mc",q:"『심청전』에서 <b>현실에서는 일어나기 어려운 일</b>을 나타낸 장면은 무엇인가요?",o:["심청이 앞을 못 보는 아버지를 걱정하는 장면","심청이 연꽃에서 다시 살아 나오는 장면","아버지가 앞을 보지 못해 힘들어하는 장면","심청이 아버지 곁에서 아버지를 보살펴 드리는 장면"],a:1,h:"가족을 걱정하고 돌보는 일은 실제로도 일어나요. 사람이 실제로는 할 수 없는 일을 찾아보세요.",e:"연꽃 속에서 다시 살아 나오는 일은 현실에서 일어날 수 없어요. 이야기 속에서 꾸며 쓴 부분이에요.",p:"35~36쪽"},
+{k:"mc",q:"시 「스펀지 교실」에 나오는 모습 가운데에서 <b>현실의 교실과 다른 점</b>은 무엇인가요?",o:["교실에서 친구들과 함께 공부한다.","교실에서 속상한 일이 생기기도 한다.","복도를 뛰어다녀도 무릎을 다칠 일이 없다.","창문 밖으로 나무와 새가 보인다."],a:2,h:"실제 우리 교실의 바닥과 벽은 어떤 느낌인지 떠올려 보세요. 시의 제목이 왜 '스펀지' 교실일까요?",e:"실제 교실은 바닥과 벽이 딱딱해서 넘어지면 다칠 수 있어요. 나머지는 현실 교실과 비슷한 모습이에요.",p:"41쪽"},
+{k:"mc",q:"「언제나 다정 죽집」에서 가마솥, 사발, 홍두깨, 인두, 주걱 같은 부엌 친구들이 사람처럼 말하고 움직이게 된 까닭은 무엇인가요?",o:["할머니가 주문을 외워 주어서","고양이 팥냥이가 꾹꾹이를 해 주어서","동짓날에 팥죽을 먹어서","손님들이 팥죽 맛을 칭찬해 주어서"],a:1,h:"부엌 친구들이 살아나기 전에, 할아버지가 돌봐 온 동물이 어떤 행동을 했는지 떠올려 보세요.",e:"할아버지가 돌봐 온 고양이 팥냥이가 꾹꾹이를 해 주자 부엌 친구들이 말하고 움직이게 되었어요.",p:"44·60쪽"},
+{k:"mc",q:"학교 누리집에 점심시간 운동장 축구에 대한 두 글이 올라왔어요. 축구에 <b>반대하는</b> 글 ㉯의 글쓴이가 든 이유는 무엇인가요?",o:["축구를 하면 즐겁고 건강에도 도움이 된다.","운동장은 우리 학교 학생 모두의 공간이다.","위험하다면 높은 그물망을 설치하면 된다.","지난봄에 하교하던 1학년 동생이 축구공에 맞아서 다친 적이 있다."],a:3,h:"반대하는 글은 축구가 '위험하다'고 했어요. 위험하다는 것을 보여 주는 실제 일을 고르세요.",e:"①②③은 축구에 찬성하는 글 ㉮의 이유예요. 글 ㉯는 하교하던 저학년 동생이 다친 일을 이유로 들었어요.",p:"62~63쪽"},
+{k:"mc",q:"「우리 전통 한복의 가치를 지켜 주세요」의 글쓴이가 <b>자기 의견의 이유로 든 것</b>은 무엇인가요?",o:["사라진 전통을 되찾는 데에는 오랜 시간이 걸린다.","변형 한복은 쉽게 입고 벗을 수 있어서 불편함이 적다.","한복도 시대의 흐름에 맞게 변화해야 한다.","변형 한복 덕분에 한복을 즐기는 사람이 늘어난다."],a:0,h:"이 글은 '전통'을 지키자고 했어요. 변형 한복을 좋게 말하는 보기는 다른 글쓴이의 생각이에요.",e:"이 글은 한복이 우리 고유의 문화이고, 사라진 전통을 되찾는 데 오랜 시간이 걸린다는 것을 이유로 들었어요. ②③④는 반대 의견 글의 내용이에요.",p:"65~67쪽"},
+{k:"sa",q:"「언제나 다정 죽집」에서 손님들을 감동시킨 팥죽 맛의 비밀은 무엇이었나요? (할머니의 ○○○)",a:["다정함","다정한마음","다정"],show:"다정함",h:"죽집 이름에도 이 낱말이 들어 있어요.",e:"알아주는 사람이 없어도 누군가의 몸과 마음을 돌보려는 할머니의 다정함이 팥죽 맛의 비밀이었어요.",p:"58쪽"},
+{k:"sa",q:"글쓴이가 자신의 의견을 내세우면서 '왜 그렇게 생각하는지'를 밝힌 부분을 무엇이라고 하나요?",a:["이유","근거","까닭"],show:"이유",h:"'왜냐하면 ~ 때문이다.'로 쓰는 부분이에요.",e:"의견을 평가할 때에는 의견을 뒷받침하는 이유가 타당한지 살펴봐요.",p:"72쪽"},
+{k:"sa",q:"글을 읽기 전에 글쓴이의 의견을 짐작하려면 글의 무엇을 주의 깊게 살펴보면 좋을까요?",ex:"예: '우리 전통 한복의 가치를 지켜 주세요', '틀린 것이 아니라 새로운 아름다움으로 봐 주세요'",a:["제목","목적"],show:"제목 (글을 쓴 목적도 정답)",h:"예로 든 두 문장은 글의 맨 위에 크게 쓰여 있어요.",e:"제목을 주의 깊게 살펴보거나 글쓴이가 글을 쓴 목적을 짐작하면 글쓴이의 의견을 알 수 있어요.",p:"64쪽"},
+{k:"es",q:"「언제나 다정 죽집」에서는 고양이 팥냥이가 말을 하고, 부엌 친구들이 스스로 움직이며 할머니의 죽집을 돕습니다. 이야기 속 모습이 <b>현실과 다른 점</b>을 한 가지 쓰고, 글쓴이가 이 이야기로 <b>전하고 싶은 생각</b>이 무엇일지 2~3문장으로 쓰세요.",el:[{n:"이야기와 현실이 다른 점",k:["말을하","말하","말을","움직","스스로","혼자"],h:"이야기 속 동물이나 물건이 하는 일 가운데 실제로는 일어날 수 없는 일을 써 보세요."},{n:"글쓴이가 전하고 싶은 생각",k:["다정","진심","돌보","돌봄","배려","성실","최선","힘을합","도우","돕","따뜻"],h:"할머니가 손님들을 어떤 마음으로 대했는지, 그 마음이 왜 소중한지 생각해 보세요."}],m:"이야기에서는 고양이가 사람처럼 말하고 부엌 도구가 스스로 움직이지만, 현실에서는 그럴 수 없습니다. 글쓴이는 알아주는 사람이 없어도 다른 사람을 진심으로 돌보는 다정한 마음이 소중하다는 것을 전하고 싶은 것 같습니다.",p:"60~61쪽"},
+{k:"es",q:"무인 안내기에 대한 두 글을 읽었어요. 두 의견을 비교하고, 무인 안내기에 대한 <b>자신의 의견과 그 이유</b>를 2~3문장으로 쓰세요.",ex:"글 ㉮: 빠르고 정확하며 돈이 덜 들고 여러 나라 말로 안내할 수 있으니 더 많이 설치해야 한다.<br>글 ㉯: 휠체어를 탄 사람, 키가 작은 사람, 사용 방법이 낯선 사람, 현금만 가진 사람은 이용하기 어려우니 무작정 설치하기보다 불편을 줄일 방법을 고민해야 한다.",el:[{n:"두 글쓴이의 의견 비교",k:["㉮","㉯","글가","글나","가는","나는","반면","하지만","두글","한글은","다른글"],h:"글 ㉮와 글 ㉯가 각각 무엇을 주장했는지 한 문장으로 정리해 보세요."},{n:"나의 의견",k:["생각합니다","생각한다","생각해","해야","좋겠","저는"],h:"\"나는 ~해야 한다고 생각한다.\"처럼 내 의견을 분명히 써 보세요."},{n:"의견에 맞는 이유",k:["왜냐하면","때문","그래야","덕분"],h:"\"왜냐하면 ~ 때문이다.\"로 내 의견의 이유를 덧붙여 보세요."}],m:"글 ㉮는 편리하니 더 설치하자고 했고, 글 ㉯는 이용하기 어려운 사람이 있으니 무작정 설치하면 안 된다고 했습니다. 저는 무인 안내기 옆에 도와주는 사람이 있어야 한다고 생각합니다. 왜냐하면 사용 방법을 모르는 사람도 도움을 받으면 편리하게 쓸 수 있기 때문입니다.",p:"72~73쪽"},
+{k:"mc",q:"이야기나 시 같은 작품 속 세계에 대한 설명으로 가장 알맞은 것은 무엇인가요?",o:["작품 속 세계는 현실 세계와 똑같다.","작품 속 세계는 현실을 바탕으로 하지만 꾸며 낸 세계이다.","작품 속 세계는 현실과 아무 관련이 없다.","작품에는 실제로 있었던 일만 쓴다."],a:1,h:"「언제나 다정 죽집」에는 말하는 고양이가 나오지만, 할머니가 손님을 돌보는 모습은 실제 생활에서도 볼 수 있어요.",e:"작품 속 세계는 현실 세계를 반영하지만 꾸며 낸 허구의 세계예요.",p:"단원 전체"},
+{k:"mc",q:"서로 다른 의견이 담긴 두 글을 읽고 글쓴이의 의견을 평가할 때 살펴볼 점으로 가장 알맞은 것은 무엇인가요?",o:["글이 얼마나 긴가?","글쓴이가 얼마나 유명한가?","문제 상황에 알맞은 의견이고, 이유가 타당한가?","어려운 낱말이 얼마나 많이 나오는가?"],a:2,h:"좋은 의견인지 판단하려면 글의 길이나 글쓴이가 아니라 '의견'과 '이유'를 살펴봐야 해요.",e:"의견이 문제 상황에 알맞은지, 의견을 뒷받침하는 이유가 타당한지 살펴봐요.",p:"72쪽"}]},
+{t:"2단원 우리말 우리글",n:"2단원",qs:[
+{k:"mc",q:"사람들이 문자를 만들어 쓰게 된 까닭으로 가장 알맞은 것은 무엇인가요?",o:["사람들이 말을 할 수 없었기 때문에","생각을 기록하거나 다른 사람에게 전달하려고","그림보다 문자가 더 예쁘기 때문에","다른 나라의 글자를 빌려 쓰려고"],a:1,h:"문자가 없다면 오래전 일을 어떻게 남기고, 멀리 있는 사람에게 어떻게 알릴지 생각해 보세요.",e:"사람들은 생각을 기록하고 다른 사람에게 전달하려고 문자를 만들었어요. 문자가 있으면 시간, 거리, 기억의 한계를 넘을 수 있어요.",p:"84~85쪽"},
+{k:"mc",q:"「한글이 과학적인 문자인 까닭」에서 한글이 과학적인 문자인 까닭으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["자음자의 기본 글자는 소리를 내는 발음 기관의 모양을 본떠 만들었다.","기본 글자에 획을 더하거나 기본 글자를 합쳐 다른 글자를 만들었다.","'ㅏ'는 어떤 낱말에 쓰여도 같은 소리를 내는 것처럼 소리와 글자가 규칙적으로 연결된다.","글자 수가 아주 많아서 하나하나의 글자가 서로 다른 뜻을 나타낸다."],a:3,h:"한글은 자음자와 모음자 몇 개만 알면 누구나 쉽게 배울 수 있어요. 이와 반대되는 설명을 찾아보세요.",e:"글자 수가 많고 글자마다 뜻을 나타내는 것은 한자 같은 뜻글자의 특징이에요. 한글은 적은 수의 글자로 소리를 나타내요.",p:"86~87쪽"},
+{k:"mc",q:"「한글을 사랑한 외국인, 헐버트」에서 사람들이 \"이렇게 좋은 책을 왜 한문이 아닌 언문으로 썼소?\"라고 물었어요. 헐버트가 『사민필지』를 언문(한글)으로 쓴 까닭은 무엇인가요?",o:["헐버트가 한문을 전혀 읽을 줄 몰랐기 때문이다.","언문으로 쓰면 선비와 백성, 남자와 여자 누구든 가리지 않고 읽을 수 있기 때문이다.","나라의 공식 문서는 모두 언문으로 써야 했기 때문이다.","양반들만 읽을 수 있는 책을 만들고 싶었기 때문이다."],a:1,h:"헐버트는 많은 사람이 이 책을 읽기를 바랐어요. 그 무렵 한문은 누가 주로 읽었을지 생각해 보세요.",e:"헐버트는 언문이 이 나라 고유의 글자라서 신분이나 남녀를 가리지 않고 누구나 읽을 수 있다고 대답했어요.",p:"92~93쪽"},
+{k:"mc",q:"지후가 쓴 보고하는 글 「우리 반 친구들의 줄임말 사용」에 들어 있는 내용이 <b>아닌</b> 것은 무엇인가요?",o:["조사 대상과 조사 기간","조사 동기와 조사 방법","조사 소감, 참고 자료와 그 출처","이야기에 나오는 인물과 사건이 일어난 장소"],a:3,h:"보고하는 글은 조사한 내용을 알리는 글이에요. 꾸며 낸 이야기에 들어가는 요소를 찾아보세요.",e:"지후의 글에는 조사 대상, 기간, 동기, 방법, 조사한 내용, 소감, 참고 자료와 출처가 들어 있어요. 인물과 장소는 이야기 글의 요소예요.",p:"98쪽"},
+{k:"mc",q:"보고하는 글에 뉴스 기사를 참고했다면 출처를 밝혀야 해요. 뉴스 기사의 출처에 쓸 내용으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["기자 이름","기사 제목","기사를 읽고 든 내 기분","기사를 발행한 곳과 발행 일자"],a:2,h:"출처는 다른 사람이 그 기사를 다시 찾아볼 수 있도록 적는 정보예요.",e:"뉴스 기사의 출처에는 기자 이름, 기사 제목, 발행한 곳, 발행 일자를 써요. 내 기분은 출처가 아니에요.",p:"101쪽"},
+{k:"sa",q:"세종 대왕이 만든 문자로, '백성을 가르치는 바른 소리'라는 뜻을 가진 이름은 무엇인가요?",a:["훈민정음"],show:"훈민정음",h:"'백성을 가르치는 바른 소리'를 한자로 나타낸 네 글자 이름이에요.",e:"훈민정음은 '백성을 가르치는 바른 소리'라는 뜻이고, 오늘날 한글의 바탕이 되었어요.",p:"86쪽"},
+{k:"sa",q:"빈칸에 공통으로 들어갈 낱말을 쓰세요.",ex:"한글의 자음자는 'ㄱ, ㄴ, ㅁ, ㅅ, ㅇ'에 (    )을/를 더해 만들었습니다. 소리가 강하게 날수록 (    )을/를 더해 나타냈습니다.",a:["획"],show:"획",h:"'ㄱ'이 'ㅋ'이 될 때 무엇이 더해졌는지 직접 써 보며 살펴보세요.",e:"자음자는 기본 글자에 획을 더해 만들었고, 소리가 강할수록 획을 더했어요. 예: ㄱ → ㅋ",p:"87쪽"},
+{k:"sa",q:"지후는 '친구들이 줄임말을 사용하는 까닭'을 알아보려고 친구들을 직접 만나 대화하며 물어보았어요. 이런 조사 방법을 무엇이라고 하나요?",a:["면담"],show:"면담 조사",h:"조사 방법에는 설문 조사, 인터넷 조사, 직접 만나 묻기가 있어요. 직접 만나 묻는 방법의 이름을 떠올려 보세요.",e:"면담 조사는 조사 대상자를 직접 만나 대화하며 자료를 모으는 방법이에요.",p:"99~100쪽"},
+{k:"es",q:"다음 상황을 보고, 우리말을 바르게 써야 하는 까닭을 2~3문장으로 쓰세요.",ex:"가게 간판에 우리말로 쓸 수 있는데도 'Happy 버거', 'Hello 마트'처럼 외국어를 썼어요. 한 친구는 할머니께 '심쿵', '열공' 같은 줄임말로 말했고, 다른 친구는 \"재수 없어. 짜증 나게.\"라고 말했어요.",el:[{n:"정확한 의사소통",k:["의사소통","알아듣","못알아","뜻을","이해","대화","소통","모르"],h:"할머니가 '심쿵', '열공'을 들으시면 어떨지 생각해 보세요."},{n:"상대의 기분과 관계",k:["기분","상처","불쾌","속상","관계","예의"],h:"\"재수 없어.\"라는 말을 들은 사람의 마음은 어떨까요?"},{n:"우리말의 가치",k:["소중","문화유산","자랑","아끼","사랑","우리것","지켜"],h:"우리말과 한글은 우리 민족에게 어떤 의미가 있는지 생각해 보세요."}],m:"외국어나 줄임말을 쓰면 뜻을 모르는 사람과 정확하게 의사소통하기 어렵습니다. 비속어는 듣는 사람의 기분을 상하게 합니다. 우리말은 소중한 문화유산이므로 아끼며 바르게 써야 합니다.",p:"96~97쪽"},
+{k:"es",q:"지후는 보고하는 글을 쓰기 전에 이렇게 메모했어요. 메모에서 잘못된 점을 찾고, 보고하는 글을 쓸 때 주의할 점을 2~3문장으로 쓰세요.",ex:"\"줄임말을 자주 사용한다고 답한 친구는 열여덟 명이었지만, 문제가 심각하다는 것을 알리려고 글에는 스무 명이라고 써야겠어.\"",el:[{n:"잘못된 점 찾기",k:["과장","부풀","거짓","틀","왜곡","늘리","늘려","다르게","사실이아"],h:"열여덟 명을 스무 명이라고 쓰면 어떤 문제가 생길까요?"},{n:"바르게 고치기",k:["열여덟","18"],h:"조사 결과의 숫자를 어떻게 써야 할지 직접 써 보세요."},{n:"보고하는 글의 원칙",k:["사실","정확","있는그대로","그대로"],h:"보고하는 글을 쓸 때 꼭 지켜야 할 점을 한 문장으로 정리해 보세요."}],m:"열여덟 명인데 스무 명이라고 쓰는 것은 결과를 과장한 것이라 잘못되었습니다. 보고하는 글은 조사한 사실대로 열여덟 명이라고 정확하게 써야 합니다. 조사 결과를 마음대로 늘리거나 바꾸면 안 됩니다.",p:"101·105쪽"},
+{k:"mc",q:"보고하는 글을 쓰는 과정을 차례대로 바르게 늘어놓은 것은 무엇인가요?",o:["자료 조사하기 → 주제 정하기 → 보고하는 글 쓰기 → 계획 세우기","주제 정하기 → 계획 세우기 → 자료 조사하기 → 보고하는 글 쓰기","계획 세우기 → 보고하는 글 쓰기 → 주제 정하기 → 자료 조사하기","보고하는 글 쓰기 → 자료 조사하기 → 계획 세우기 → 주제 정하기"],a:1,h:"무엇을 조사할지 정해야 계획을 세울 수 있고, 자료가 있어야 글을 쓸 수 있어요.",e:"보고하는 글은 '주제 정하기 → 계획 세우기 → 자료 조사하기 → 보고하는 글 쓰기' 순서로 써요.",p:"99~100쪽"},
+{k:"mc",q:"한글을 사랑하고 지킨 인물과 그 인물이 한 일을 <b>잘못</b> 짝지은 것은 무엇인가요?",o:["세종 대왕 – 훈민정음을 만들었다.","헐버트 – 『사민필지』를 한글로 썼다.","주시경 – 제자들과 함께 최초의 국어사전 원고를 썼다.","주시경 – 한글을 쓰지 못하게 하는 법을 만들었다."],a:3,h:"주시경은 '한글학자'예요. 한글을 지킨 사람이 했을 일과 반대되는 것을 찾아보세요.",e:"주시경은 우리말과 한글을 연구하고 제자들과 최초의 국어사전 원고를 썼어요. 한글을 못 쓰게 하는 일은 한글을 지키는 일과 반대예요.",p:"95쪽"}]},
+{t:"3단원 의견을 모아서",n:"3단원",qs:[
+{k:"mc",q:"토의는 어떤 순서로 해야 할까요? 바른 순서를 고르세요.",o:["의견 모으기 → 토의 주제 정하기 → 의견 결정하기 → 의견 마련하기","토의 주제 정하기 → 의견 마련하기 → 의견 모으기 → 의견 결정하기","의견 마련하기 → 의견 결정하기 → 토의 주제 정하기 → 의견 모으기","토의 주제 정하기 → 의견 결정하기 → 의견 마련하기 → 의견 모으기"],a:1,h:"먼저 무엇에 대해 이야기할지 정해야 의견을 낼 수 있어요. 결정은 맨 마지막이에요.",e:"토의는 '토의 주제 정하기 → 의견 마련하기 → 의견 모으기 → 의견 결정하기' 순서로 해요.",p:"116쪽"},
+{k:"mc",q:"한 친구가 토의 주제로 \"쉬는 시간을 늘리는 방법에 대하여 이야기해 보면 어떨까요?\"라고 말했어요. 이 친구에게 해 줄 말로 가장 알맞은 것은 무엇인가요?",o:["토의 주제는 한 사람과만 관련 있는 것으로 정해야 해.","토의 주제는 의견이 한 가지만 나오는 것으로 정해야 해.","토의 주제는 우리가 해결할 수 있는 것으로 정해야 해.","토의 주제는 친한 친구가 낸 것으로 정해야 해."],a:2,h:"쉬는 시간의 길이는 누가 정하는지 생각해 보세요.",e:"쉬는 시간을 늘리는 것은 학생들이 정할 수 있는 일이 아니에요. 토의 주제는 우리가 해결할 수 있는 것으로 정해요.",p:"121쪽"},
+{k:"mc",q:"「우현이네 학급 토의 시간」에서 친구들은 '복도에서 뛰어다니는 문제'를 해결할 의견을 결정할 때 기준을 정했어요. 의견을 결정하는 기준으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["우리가 쉽게 실천할 수 있는 의견인가?","단점보다 장점이 큰 의견인가?","토의 주제에 알맞은 의견인가?","나와 친한 친구가 낸 의견인가?"],a:3,h:"의견을 고를 때는 '누가' 냈는지보다 '어떤' 의견인지를 봐야 해요.",e:"의견은 주제에 알맞은지, 실천할 수 있는지, 장점이 큰지로 결정해요. 친한 친구의 의견이라서 고르면 안 돼요.",p:"118~121쪽"},
+{k:"mc",q:"토의할 때 질문하는 방법으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["친구가 말한 내용 가운데 궁금하거나 더 알고 싶은 부분을 물어본다.","친구가 대답하기 어려워할 만한 내용을 일부러 골라서 물어본다.","이유 없이 의견만 말한 친구에게 왜 그렇게 생각하는지 물어본다.","\"좋은 의견이야.\"처럼 친구의 의견을 존중하는 말을 먼저 하고 궁금한 점을 물어본다."],a:1,h:"토의에서 질문하는 까닭은 더 좋은 의견을 만들기 위해서예요.",e:"질문은 친구를 곤란하게 하려는 것이 아니라 의견을 더 좋게 다듬으려고 하는 거예요.",p:"122쪽"},
+{k:"mc",q:"연우는 가족과 과학관에 갔다가 비가 와서 도시락을 먹을 곳이 없어 곤란했어요. '도시락이나 간식을 먹을 공간을 만들어 달라'는 제안하는 글을 쓴다면 누구에게 쓰는 것이 가장 알맞을까요?",o:["같은 반 친구","연우의 동생","과학관 관장님","학교 담임 선생님"],a:2,h:"제안하는 글은 그 문제를 실제로 해결할 수 있는 사람에게 써야 해요. 과학관 공간을 바꿀 수 있는 사람은 누구일까요?",e:"과학관 관장님은 과학관에 먹을 공간을 만들지 결정할 수 있는 분이에요.",p:"133쪽"},
+{k:"sa",q:"빈칸에 들어갈 알맞은 낱말을 쓰세요.",ex:"\"어떤 일에 대해 의견을 내는 것을 (       )(이)라고 해요.\"",a:["제안"],show:"제안",h:"이 단원에서 쓴 글의 종류 '○○하는 글'을 떠올려 보세요.",e:"어떤 일에 대해 의견을 내는 것을 제안이라고 해요.",p:"129쪽"},
+{k:"sa",q:"지산이가 쓴 제안하는 글의 한 부분이에요. 이 부분은 제안하는 글의 짜임 가운데 무엇에 해당하나요? (문제 상황 / 제안하는 내용 / 제안하는 이유 중에서)",ex:"\"이렇게 하면 운동장을 둘러싼 다툼이 줄어들 것입니다. 그리고 더 많은 친구가 운동장에서 즐겁고 신나는 시간을 보낼 수 있을 것입니다.\"",a:["제안하는이유","이유"],show:"제안하는 이유",h:"'이렇게 하면 ~ 줄어들 것입니다'는 제안을 받아들이면 생기는 좋은 점이에요.",e:"규칙을 만들면 좋은 점(다툼이 줄고 더 많은 친구가 즐겁게 지냄)을 밝힌 부분이라 제안하는 이유예요.",p:"130쪽"},
+{k:"sa",q:"제안하는 글을 쓰는 방법이에요. 빈칸에 들어갈 알맞은 말을 쓰세요.",ex:"\"제안하는 내용이 잘 드러나게 (       )을/를 붙인다.\"",a:["제목"],show:"제목",h:"글을 읽기 전에 가장 먼저 눈에 띄는 부분이에요.",e:"제안하는 내용이 잘 드러나게 제목을 붙이면 읽는 사람이 무엇을 제안하는지 바로 알 수 있어요.",p:"135쪽"},
+{k:"es",full:2,q:"우현이네 반 토의에서 규빈이가 \"복도 가운데에 표지판을 놓아두면 좋겠습니다.\"라고 하자, 민준이가 \"표지판에 부딪히는 친구도 있지 않을까요?\"라고 질문했어요. 이처럼 토의할 때 친구의 의견에 질문하면 어떤 점이 좋은지 2~3문장으로 쓰세요.",el:[{n:"친구의 의견을 더 잘 알게 됨",k:["궁금","자세히","더잘","알수","이해"],h:"질문에 대한 대답을 들으면 친구의 의견에 대해 무엇을 알게 될까요?"},{n:"단점이나 문제를 확인함",k:["단점","문제","위험","부딪","확인","점검","따져"],h:"민준이의 질문 덕분에 표지판 의견의 어떤 점을 알게 되었나요?"},{n:"더 좋은 의견을 만듦",k:["더좋은","더나은","알맞은","고칠","바꿀","보완","좋은의견"],h:"질문을 주고받은 뒤 의견이 어떻게 달라질 수 있을지 써 보세요."}],m:"친구의 의견에 질문하면 그 의견의 단점이나 궁금한 점을 확인할 수 있습니다. 또 답을 들으며 친구의 의견을 더 잘 알게 되고, 토의 주제에 더 알맞은 의견을 만들 수 있습니다.",p:"120·122쪽"},
+{k:"es",q:"다음 상황을 읽고 교장 선생님께 드리는 제안하는 글의 가운데 부분을 2~3문장으로 쓰세요. 제안하는 내용과 그 까닭이 모두 들어가야 해요.",ex:"운동장과 강당에 이름이 쓰여 있지 않은 물건이 오랫동안 그대로 놓여 있어요. 주인을 알 수 없어 함부로 버리지도 못하고, 운동장과 강당이 지저분해 보여요.",el:[{n:"실천할 수 있는 제안",k:["게시판","방송","이름","분실물","보관","상자","찾아","표시","모아"],h:"주인 없는 물건 문제를 해결할 수 있는, 우리가 실천할 수 있는 방법을 하나 떠올려 보세요."},{n:"알맞은 이유",k:["왜냐하면","때문","그러면","깨끗","주인이","찾을수","찾아갈"],h:"그 방법을 쓰면 어떤 점이 좋아지는지 덧붙여 보세요."},{n:"제안하는 표현",k:["좋겠습니다","주세요","합시다","바랍니다","드립니다","좋겠어요"],h:"교장 선생님께 드리는 글이니 \"~하면 좋겠습니다.\"처럼 공손한 제안 표현을 써 보세요."}],m:"운동장과 강당에 '분실물 찾기 게시판'을 만들면 좋겠습니다. 왜냐하면 게시판에 물건 사진을 붙여 두면 주인이 쉽게 찾아갈 수 있기 때문입니다. 그러면 운동장과 강당도 깨끗해질 것입니다.",p:"124~125·137쪽"},
+{k:"mc",q:"제안하는 글의 짜임으로 알맞은 것은 무엇인가요?",o:["문제 상황 – 제안하는 내용 – 제안하는 이유","등장인물 – 사건 – 결말","첫인사 – 전하고 싶은 말 – 끝인사","조사 대상 – 조사 방법 – 조사 소감"],a:0,h:"제안하는 글에는 '무엇이 문제인지', '어떻게 하자는 것인지', '왜 그렇게 하자는 것인지'가 들어가요.",e:"제안하는 글은 문제 상황, 제안하는 내용, 제안하는 이유로 짜여요. ②는 이야기, ③은 편지, ④는 보고하는 글의 내용이에요.",p:"130쪽"},
+{k:"mc",q:"문제를 해결하기 위한 토의에 참여하는 태도로 가장 알맞은 것은 무엇인가요?",o:["내 의견이 뽑힐 때까지 같은 말을 계속한다.","친구의 말을 끝까지 귀 기울여 듣고, 내 의견은 까닭과 함께 말한다.","나와 생각이 다른 의견은 듣지 않는다.","의견을 말하지 않고 결과가 나올 때까지 기다린다."],a:1,h:"토의는 여러 사람이 의견을 모아 문제를 해결하는 말하기예요. 다른 사람의 의견도 들어야 해요.",e:"토의할 때는 친구의 말을 귀 기울여 듣고, 내 의견은 까닭과 함께 분명하게 말해요.",p:"단원 전체"}]},
+{t:"4단원 책 속의 길을 따라",n:"4단원",qs:[
+{k:"mc",q:"시 「기뻐의 비밀」에서 말하는 이는 '기뻐'라는 낱말 안에 어떤 비밀이 숨어 있다고 했나요?",o:["'기뻐' 안에는 '아빠'가 들어 있다.","'기뻐' 안에는 '이뻐'가 들어 있다.","'기뻐'를 거꾸로 읽으면 '뻐기'가 된다.","'기뻐'는 고무줄처럼 절대 끊어지지 않는다."],a:1,h:"'기뻐'의 '기'와 '뻐'를 길게 늘여 소리 내어 보세요.",e:"'기이이뻐'처럼 늘이면 '이뻐'가 숨어 있어요. 기쁜 마음 안에 예쁜 마음이 들어 있다는 시예요.",p:"184쪽"},
+{k:"mc",q:"다음 중 <b>읽기 전</b>에 하면 좋은 활동은 무엇인가요?",o:["글 전체의 내용을 요약하여 정리하기","각 부분의 중심 내용 파악하기","제목이나 차례를 보며 내용 예상하기","더 알고 싶은 내용 생각하기"],a:2,h:"아직 글을 읽지 않았을 때 볼 수 있는 것은 무엇일까요?",e:"읽기 전에는 제목이나 차례를 보며 내용을 예상해요. ①④는 읽기 후, ②는 읽기 중 활동이에요.",p:"200·202쪽"},
+{k:"mc",q:"「네 생각을 솔직히 말해」에서 서영이가 선물 가게에서 승한이에게 다급하게 소리를 지른 까닭으로 가장 알맞은 것은 무엇인가요?",o:["승한이가 자기 가방을 몰래 가져가서","가게 주인아저씨가 승한이에게 화를 내서","승한이가 싫다는 말을 못 하고 원하지 않는 가방을 억지로 사려고 해서","승한이가 판소리 강습소에 가기로 한 약속을 잊어버려서"],a:2,h:"승한이는 자기 마음을 잘 말하지 못하는 인물이에요. 서영이는 그 모습을 보고 어떤 마음이 들었을까요?",e:"승한이가 싫다는 말을 못 하고 원하지 않는 가방을 억지로 사려고 해서 서영이가 답답한 마음에 소리를 질렀어요.",p:"188~190쪽"},
+{k:"mc",q:"「약, 잘 쓰고 잘 버리는 방법」에 따르면, 더 이상 쓰지 않는 약은 어떻게 처리해야 하나요?",o:["변기에 넣고 물을 내린다.","일반 쓰레기와 함께 버린다.","약국이나 보건소에 가져간다.","소비 기한이 지나도 아껴 두었다가 다시 먹는다."],a:2,h:"약을 아무 데나 버리면 땅과 물이 오염돼요. 약을 모아서 처리하는 곳을 떠올려 보세요.",e:"쓰지 않는 약은 약국이나 보건소의 폐의약품 수거함에 가져가요.",p:"204~208쪽"},
+{k:"mc",q:"작품을 읽고 생각이나 느낌을 나누는 방법으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["말하는 이의 마음을 색깔이나 모양으로 나타낸다.","인물의 말이나 행동을 역할놀이로 표현해 본다.","작품을 읽고 떠오른 내 경험을 친구에게 이야기한다.","내 느낌은 숨기고 친구가 말한 느낌과 똑같이만 말한다."],a:3,h:"생각이나 느낌을 나눌 때 가장 중요한 것은 '내 마음'을 솔직하게 표현하는 거예요.",e:"생각이나 느낌은 말, 글, 표정, 동작, 색깔, 모양 등 여러 방법으로 솔직하게 나눠요. 친구 말을 그대로 따라 하는 것은 내 느낌이 아니에요.",p:"단원 전체"},
+{k:"sa",q:"빈칸에 들어갈 알맞은 낱말을 쓰세요.",ex:"\"사람의 생각 또는 감정을 표현한 창작물에 대하여, 그것을 만든 사람이 가지는 권리를 (        )(이)라고 합니다.\"",a:["저작권"],show:"저작권",h:"'○○권'으로 끝나는 세 글자 낱말이에요. 이 단원에서 읽은 글의 제목에도 나와요.",e:"저작권은 창작자가 시간과 노력을 들여 만든 창작물을 보호하는 권리예요.",p:"212~214쪽"},
+{k:"sa",q:"「네 생각을 솔직히 말해」에서 진우는 승한이에게 스님 이야기를 들려줘요. 절에 내려와 채소를 먹다가 한 스님이 휘두른 막대기에 쫓겨난 동물은 무엇인가요?",a:["사슴"],show:"(어린) 사슴",h:"사냥꾼이 노리는, 숲에 사는 동물이에요.",e:"스님은 사슴이 사냥꾼을 조심하도록 가르치려고 막대기를 휘둘렀어요. 진우는 서영이도 승한이를 걱정해서 그랬다는 것을 알려 주려고 이 이야기를 했어요.",p:"191~192쪽"},
+{k:"sa",q:"다음 두 활동은 읽기 과정 가운데 어느 단계에서 하는 활동인지 쓰세요.",ex:"• 글 전체의 내용을 요약하여 정리하기<br>• 더 알고 싶은 내용 생각하기",a:["읽기후","읽은후","읽고난후","읽은뒤","후"],show:"읽기 후",h:"글을 다 읽어야만 할 수 있는 활동이에요.",e:"글 전체를 요약하고 더 알고 싶은 내용을 생각하는 것은 읽기 후 활동이에요.",p:"200·202쪽"},
+{k:"es",q:"「네 생각을 솔직히 말해」에 나오는 인물(서영, 승한, 진우) 가운데 한 명을 골라, 그 인물의 말이나 행동에 대한 나의 생각이나 느낌을 까닭과 함께 2~3문장으로 쓰세요.",el:[{n:"인물의 말이나 행동",k:["서영","승한","진우","가방","소리","스님","사슴","양보","말을못","싫다"],h:"고른 인물이 이야기에서 한 말이나 행동을 구체적으로 써 보세요."},{n:"나의 생각이나 느낌",k:["안타","답답","현명","멋","속상","좋","아쉬","대단","걱정","고맙","슬프","화가","부럽","느꼈","생각했","생각해"],h:"그 행동을 보고 든 내 마음을 \"~해서 안타까웠다\", \"~해서 멋있었다\"처럼 써 보세요."},{n:"그렇게 생각한 까닭",k:["때문","왜냐하면","그래서","까닭","이유"],h:"왜 그런 생각이나 느낌이 들었는지 \"왜냐하면 ~ 때문이다.\"로 덧붙여 보세요."}],m:"승한이가 싫다는 말을 못 해서 원하지 않는 가방을 사려고 한 모습이 안타까웠어요. 늘 양보만 하면 마음이 힘들 것 같기 때문이에요. 앞으로는 자기 생각을 솔직하게 말했으면 좋겠어요.",p:"197쪽 무렵"},
+{k:"es",q:"지우의 읽기 모습을 읽고, 지우가 읽기 과정을 되돌아보려면 스스로에게 어떤 질문을 하면 좋을지 <b>읽기 전</b>과 <b>읽기 후</b>에 하나씩 쓰고, 그런 질문이 왜 도움이 되는지 2~3문장으로 쓰세요.",ex:"지우는 「저작권을 왜 지켜야 하나요?」를 읽을 때 제목은 보지 않고 첫 줄부터 바로 읽었어요. 다 읽은 뒤에는 책을 덮고 곧바로 다른 일을 했어요.",el:[{n:"알맞은 읽기 전 질문",k:["제목","차례","예상","짐작","떠올","알고있는"],h:"지우는 읽기 전에 제목을 보지 않았어요. 읽기 전에 했어야 할 활동을 질문으로 바꿔 보세요."},{n:"알맞은 읽기 후 질문",k:["요약","정리","더알고","궁금","내생각","중심내용"],h:"지우는 다 읽고 바로 책을 덮었어요. 읽은 뒤에 했으면 좋았을 활동을 질문으로 바꿔 보세요."},{n:"질문이 도움이 되는 까닭",k:["빠뜨","점검","더잘","이해","고칠","되돌아","다음에"],h:"이런 질문을 스스로 하면 다음 읽기에 어떤 도움이 될지 써 보세요."}],m:"읽기 전에는 \"제목을 보고 어떤 내용일지 예상했나요?\", 읽기 후에는 \"글 전체의 내용을 요약하여 정리했나요?\"라고 물어볼 수 있어요. 이런 질문을 하면 빠뜨린 읽기 활동을 알 수 있어서, 다음에는 글을 더 잘 이해하며 읽을 수 있어요.",p:"11~12차시"},
+{k:"mc",q:"「화살나무를 아시나요?」에서 화살나무라는 이름이 붙은 까닭은 무엇인가요?",o:["열매가 화살촉처럼 뾰족해서","옛날 사람들이 이 나무로 화살을 만들어서","가지에 붙은 날개 모양이 화살의 날개처럼 생겨서","나무가 화살처럼 빨리 자라서"],a:2,h:"글에서 '이 나무의 가지를 보면 알 수 있다'고 했어요.",e:"가지에 코르크 재질의 날개 같은 것이 2~4줄 있는데, 그 모습이 화살의 날개처럼 생겨서 화살나무라는 이름이 붙었어요.",p:"7~8차시"},
+{k:"mc",q:"「화살나무를 아시나요?」를 <b>읽는 중</b>에 하면 좋은 활동으로 가장 알맞은 것은 무엇인가요?",o:["제목을 보고 어떤 내용일지 짐작하기","짐작한 내용이 맞는지 확인하며 화살나무에 대해 새롭게 안 내용 찾기","글 전체의 내용을 요약하여 정리하기","화살나무에 대해 더 알고 싶은 내용 생각하기"],a:1,h:"①은 글을 읽기 전, ③④는 글을 다 읽은 뒤에 하는 활동이에요.",e:"읽기 중에는 짐작한 내용이 맞는지 확인하고, 새롭게 안 내용을 찾으며 읽어요.",p:"7~8차시"}]},
+{t:"5단원 오가는 마음",n:"5단원",qs:[
+{k:"mc",q:"다음 중 온라인 대화의 특징으로 알맞지 <b>않은</b> 것은 무엇인가요?",o:["컴퓨터나 스마트폰 같은 디지털 기기를 사용한다.","상대와 같은 시간, 같은 장소에 있지 않아도 대화할 수 있다.","대화 상대가 누구인지 분명하지 않을 때가 있다.","반드시 상대와 같은 장소에서 얼굴을 보며 대화해야 한다."],a:3,h:"온라인 대화는 스마트폰이나 컴퓨터로 하는 대화예요. 멀리 있는 친구와도 할 수 있을까요?",e:"같은 장소에서 얼굴을 보며 하는 것은 직접 만나서 나누는 대화의 특징이에요.",p:"229쪽"},
+{k:"mc",q:"길동이는 \"친구 사진을 대화방에 올리면 다들 재미있어하겠지?\" 하고 생각하며 친구에게 묻지 않고 사진을 올리려고 해요. 이 상황에서 지켜야 할 온라인 대화 예절로 가장 알맞은 것은 무엇인가요?",o:["그림말을 많이 써서 재미있게 대화한다.","사진을 올린 뒤 대화방에서 바로 나간다.","다른 사람의 사진이나 동영상은 허락 없이 공유하지 않는다.","사진을 올리기 전에 이름을 밝히지 않는다."],a:2,h:"내 사진이 나도 모르게 대화방에 올라가면 기분이 어떨까요?",e:"다른 사람의 사진이나 동영상은 허락 없이 공유하지 않아요.",p:"232~233쪽"},
+{k:"mc",q:"온라인 대화에서 근거 없는 소문을 올리거나 나쁜 말을 쉽게 쓰는 일이 생기는 까닭으로 가장 알맞은 것은 무엇인가요?",o:["온라인 대화는 글자를 쓸 수 없기 때문이다.","상대와 얼굴을 마주 보지 않고, 이름을 밝히지 않고도 대화할 수 있기 때문이다.","온라인 대화는 언제나 선생님이 함께 보고 있기 때문이다.","온라인에 쓴 글은 바로 저절로 사라지기 때문이다."],a:1,h:"온라인에서는 상대가 누구인지, 상대가 어떤 표정인지 알기 어려울 때가 많아요.",e:"얼굴을 마주 보지 않고 이름을 밝히지 않아도 대화할 수 있어서, 확인되지 않은 소문이나 나쁜 말을 쉽게 쓰게 돼요.",p:"231쪽"},
+{k:"mc",q:"편지의 짜임을 차례대로 바르게 늘어놓은 것은 무엇인가요?",o:["받는 사람 → 첫인사 → 전하고 싶은 말 → 끝인사 → 쓴 날짜 → 쓴 사람","첫인사 → 받는 사람 → 끝인사 → 전하고 싶은 말 → 쓴 사람 → 쓴 날짜","쓴 사람 → 첫인사 → 전하고 싶은 말 → 받는 사람 → 쓴 날짜 → 끝인사","받는 사람 → 전하고 싶은 말 → 쓴 날짜 → 첫인사 → 끝인사 → 쓴 사람"],a:0,h:"편지는 '누구에게' 쓰는지로 시작하고 '누가' 썼는지로 끝나요.",e:"편지는 받는 사람 → 첫인사 → 전하고 싶은 말 → 끝인사 → 쓴 날짜 → 쓴 사람 순서로 써요.",p:"239~240쪽"},
+{k:"mc",q:"할머니께 쓴 편지의 일부예요. 높임 표현이 잘못된 부분을 고친 것으로 알맞지 <b>않은</b> 것은 무엇인가요?",ex:"할머니에게 / 다음 주면 할머니의 생일이네요. 가족과 할머니 집으로 갈게요. / 지석원 씀",o:["할머니에게 → 할머니께","생일 → 생신","집 → 댁","씀 → 보냄"],a:3,h:"윗사람에게 쓰는 편지에서 쓴 사람 이름 뒤에는 어떤 말을 쓰는지 떠올려 보세요. '보냄'은 높임 표현일까요?",e:"윗사람에게는 '씀' 대신 '올림'이나 '드림'을 써요. '보냄'은 높임 표현이 아니에요.",p:"7~8차시"},
+{k:"sa",q:"편지를 다 썼는데 덧붙이고 싶은 내용이 생겼을 때, 편지 끝에 쓰고 내용을 덧붙이는 말은 무엇인가요? (두 글자)",a:["추신"],show:"추신",h:"편지 끝에 'P.S.'라고 쓰기도 하는데, 우리말로는 두 글자예요.",e:"편지를 다 쓴 뒤 덧붙이고 싶은 말이 있으면 '추신'이라고 쓰고 내용을 덧붙여요.",p:"240쪽"},
+{k:"sa",q:"할머니처럼 윗사람에게 편지를 쓸 때, 쓴 사람 이름 뒤에 붙이는 말을 한 가지 쓰세요.",ex:"손자 지석원 (     )",a:["올림","드림"],show:"올림 (드림도 정답)",h:"윗사람에게 무언가를 '드린다'는 뜻의 높임 표현이에요.",e:"윗사람에게 쓰는 편지에서는 이름 뒤에 '올림'이나 '드림'을 써요. 석원이 편지도 '손자 지석원 올림'으로 끝나요.",p:"239~240쪽"},
+{k:"sa",fn:"fix",q:"다음 온라인 대화 표현을 대화 예절을 생각하며 바르고 고운 말로 고쳐 쓰세요.",ex:"수업 끝나고 축구 ㅇㅋ?",show:"(예) 수업 끝나고 같이 축구 할래?",h:"'ㅇㅋ'처럼 자음만 쓴 줄임말은 뜻을 모르는 사람이 있을 수 있어요. 줄임말 없이, 친구에게 정중하게 묻는 문장으로 바꿔 보세요.",e:"줄임말은 뜻을 모르는 사람이 오해하거나 소외감을 느낄 수 있어요. 상대를 존중하는 바른말로 바꿔 써요.",p:"250쪽"},
+{k:"es",full:2,q:"다음 상황을 읽고, 친구가 불편해한 까닭과 대화방에 친구를 초대할 때 지켜야 할 예절을 2~3문장으로 쓰세요.",ex:"민서는 친구에게 묻지 않고 대화방에 계속 초대했어요. 친구는 \"왜 나에게 물어보지도 않고 대화방에 자꾸 초대하는 거야?\"라고 말했어요.",el:[{n:"친구가 불편해한 까닭",k:["묻지","물어보지","허락없","동의없","뜻을","마음대로","원하지"],h:"친구는 \"물어보지도 않고\"라고 말했어요. 민서의 어떤 행동이 친구를 불편하게 했나요?"},{n:"초대할 때 지킬 예절",k:["먼저물어","물어보고","물어본","허락을","허락받","동의를","확인","양해"],h:"대화방에 초대하기 전에 친구에게 무엇을 해야 할지 써 보세요."}],m:"민서가 친구의 뜻을 묻지 않고 대화방에 자꾸 초대해서 친구가 불편했을 거예요. 대화방에 초대할 때는 먼저 물어보고 허락을 받아야 해요. 친구가 싫다고 하면 계속 초대하지 않아야 해요.",p:"232~233쪽"},
+{k:"es",full:2,q:"우리 학교에 오셔서 안전 교육을 해 주신 소방관님께 고마운 마음을 전하는 편지를 쓰려고 해요. 읽는 이를 생각하며 편지를 쓰는 방법을 두 가지 넣어서, 어떻게 쓸지 2~3문장으로 쓰세요.",el:[{n:"편지의 짜임에 맞게 쓰기",k:["짜임","첫인사","끝인사","받는사람","쓴날짜","소방관님께","형식"],h:"편지에 들어가야 할 부분(받는 사람, 첫인사 등)을 차례에 맞게 쓰겠다고 써 보세요."},{n:"읽는 이에 맞는 높임 표현",k:["높임","올림","드림","께","습니다","공손","존댓말"],h:"소방관님은 윗사람이에요. 어떤 말투와 표현을 써야 할까요?"},{n:"있었던 일을 구체적으로 쓰기",k:["소화기","대피","안전교육","배운","알게된","구체적","경험"],h:"안전 교육에서 무엇을 배웠는지 구체적으로 쓰겠다고 말해 보세요."}],m:"'소방관님께'로 시작해 편지의 짜임에 맞게 쓰겠습니다. 소방관님은 윗사람이므로 '고맙습니다', '올림' 같은 높임 표현을 쓰겠습니다. 소화기 쓰는 방법을 알게 된 일을 구체적으로 써서 고마운 마음이 드러나게 하겠습니다.",p:"241~244쪽"},
+{k:"mc",q:"마음을 말로 전하지 않고 편지로 전할 때 좋은 점으로 가장 알맞은 것은 무엇인가요?",o:["상대의 대답을 바로 들을 수 있다.","생각할 시간이 충분하고 고쳐 쓸 수 있어서 진심을 더 잘 전할 수 있다.","짧은 줄임말로 빠르게 전할 수 있다.","받는 사람을 생각하지 않아도 된다."],a:1,h:"편지는 말과 달리 쓰는 동안 천천히 생각할 수 있어요.",e:"편지는 생각할 시간이 충분하고 고쳐 쓸 수 있어서 진심을 더 잘 전할 수 있어요.",p:"238쪽"},
+{k:"mc",q:"친구가 학급 누리집에 그림을 올렸어요. 온라인 대화 예절을 지킨 댓글은 무엇인가요?",o:["\"ㅋㅋㅋ 이게 뭐임?\"","\"색칠을 꼼꼼하게 해서 정말 멋져. 다음 그림도 기대할게!\"","\"누가 그러는데 이거 베낀 거래.\"","같은 그림말만 여러 번 이어서 올린다."],a:1,h:"내가 그림을 올렸을 때 받고 싶은 댓글을 떠올려 보세요.",e:"칭찬과 응원을 담은 댓글은 읽는 사람의 기분을 좋게 해요. ①은 줄임말과 무례한 말, ③은 근거 없는 소문, ④는 그림말 반복이에요.",p:"1~4차시"}]}
+];
+const M=["①","②","③","④"],TY={mc:"객관식",sa:"단답형",es:"서술형"};
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\s.,!?~'"“”‘’()·\-]/g,"");
+let st;
+const KEY="kor42quiz";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const R=(u,q)=>(st.r[u+"-"+q]??={tries:0,done:false,res:"",bad:[],txt:"",found:[],score:0});
+function checkSA(x,v){
+  const n=norm(v);if(!n)return null;
+  if(x.fn==="fix"){return !/[ㄱ-ㅎ]{2}/.test(v)&&n.includes("축구")&&n.length>=6}
+  return x.a.some(a=>n.includes(a)&&n.length<=a.length+5);
+}
+function esFound(x,v){const n=norm(v);return x.el.map(e=>e.k.some(k=>n.includes(norm(k))))}
+function esScore(x,f){const c=f.filter(Boolean).length,full=x.full||x.el.length;return c>=full?3:c>=1?2:1}
+function tabs(){
+  $("tabs").innerHTML=U.map((u,i)=>`<button role="tab" aria-selected="${i===st.u}" data-u="${i}">${u.n}</button>`).join("");
+}
+function prog(){
+  const u=st.u;
+  $("prog").innerHTML=U[u].qs.map((x,i)=>{const r=st.r[u+"-"+i];let c="";if(r&&r.done)c=x.k==="es"?"es":r.res;return `<button class="dot ${c} ${i===st.q?"cur":""}" data-q="${i}" aria-label="${i+1}번 문제">${i+1}</button>`}).join("");
+  const t=tally(u);
+  $("tally").innerHTML=`<b>${t.done}</b>/${U[u].qs.length} 풀었어요 · 한 번에 <b>${t.ok1}</b> · 다시 도전해서 <b>${t.ok2}</b> · 정답 확인 <b>${t.no}</b> · 서술형 <b>${t.es}</b>/${t.esMax}점`;
+}
+function tally(u){
+  const o={done:0,ok1:0,ok2:0,no:0,es:0,esMax:0};
+  U[u].qs.forEach((x,i)=>{const r=st.r[u+"-"+i];if(x.k==="es")o.esMax+=3;if(!r||!r.done)return;o.done++;if(x.k==="es")o.es+=r.score;else o[r.res]++});
+  return o;
+}
+function head(x,i){return `<div class="meta"><span class="num">${i+1}번</span><span class="tag">${TY[x.k]}</span></div><p class="q">${x.q}</p>${x.ex?`<div class="ex">${x.ex}</div>`:""}`}
+function result(x,r){
+  const t={ok1:["정답이에요! 한 번에 맞혔어요.","ok"],ok2:["정답이에요! 힌트를 보고 다시 도전해서 맞혔어요.","ok"],no:["아쉬워요. 정답과 해설을 확인해 보세요.","no"]}[r.res];
+  const ans=x.k==="mc"?`${M[x.a]} ${x.o[x.a]}`:x.show;
+  return `<div class="res ${t[1]} pop"><h3>${t[0]}</h3><p class="ans">정답: ${ans}</p><p>${x.e}</p><p class="pg">교과서 ${x.p}</p></div>`;
+}
+function hint(x){return `<div class="note pop"><h3>힌트</h3><p style="margin:0">${x.h}</p><p style="margin:8px 0 0;font-weight:700">한 번 더 도전해 보세요!</p></div>`}
+function card(){
+  const u=st.u,i=st.q,x=U[u].qs[i],r=R(u,i);let h=head(x,i);
+  if(x.k==="mc"){
+    h+=`<div class="opts">`+x.o.map((o,j)=>{let c="";if(r.bad.includes(j))c="bad";if(r.done&&j===x.a)c="good";return `<button class="opt ${c}" data-o="${j}" ${r.done||r.bad.includes(j)?"disabled":""}><span class="m">${M[j]}</span><span>${o}</span></button>`}).join("")+`</div>`;
+    if(r.done)h+=result(x,r);else if(r.tries===1)h+=hint(x);
+  }else if(x.k==="sa"){
+    h+=`<form class="row" id="saf"><input type="text" id="sai" autocomplete="off" placeholder="답을 쓰세요" ${r.done?"disabled":""}><button class="btn" ${r.done?"disabled":""}>확인</button></form>`;
+    if(r.done)h+=result(x,r);else if(r.tries===1)h+=`<p class="warn">"${esc(r.txt)}"은(는) 정답이 아니에요.</p>`+hint(x);
+  }else{
+    h+=`<textarea id="esi" placeholder="2~3문장으로 써 보세요" ${r.done?"disabled":""}></textarea><div class="row" style="margin-top:10px">`+(r.done?"":`<button class="btn" id="esb">${r.tries?"고쳐 쓴 답 다시 내기":"답 내기"}</button>`)+(r.tries&&!r.done?`<button class="btn ghost" id="esg">모범 답안 보기</button>`:"")+`</div><p class="warn" id="esw" hidden>조금 더 자세히, 문장으로 써 보세요.</p>`;
+    if(r.tries)h+=esPanel(x,r);
+  }
+  $("card").innerHTML=h;
+  const ta=$("esi")||$("sai");if(ta)ta.value=r.txt||"";
+  $("prev").disabled=i===0;$("next").textContent=i===U[u].qs.length-1?"결과 보기":"다음 →";
+}
+function esPanel(x,r){
+  const li=x.el.map((e,j)=>`<li class="${r.found[j]?"y":""}"><span class="i">${r.found[j]?"✓":j+1}</span><span><b>${e.n}</b>${!r.done&&!r.found[j]?`<br><span class="small">힌트: ${e.h}</span>`:""}</span></li>`).join("");
+  if(!r.done)return `<div class="note pop"><h3>내 답 살펴보기</h3><ul class="checks">${li}</ul><p style="margin:0;font-weight:700">✓가 없는 부분을 힌트를 보며 보태어 한 번 더 써 보세요!</p></div>`;
+  return `<div class="res es pop"><h3>예상 점수 ${r.score}점 / 3점</h3><ul class="checks">${li}</ul><p class="ans">모범 답안</p><p>${x.m}</p><p class="small">표현이 달라도 뜻이 맞으면 정답이에요. 최종 점수는 선생님이 확인해요.</p><p class="pg">교과서 ${x.p}</p></div>`;
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+function summary(){
+  const u=st.u,t=tally(u),n=U[u].qs.length;
+  if(t.done<n){$("sum").innerHTML="";return}
+  const obj=n-2,pts=t.ok1+t.ok2;
+  const s=st.sent[u];
+  const sm={ok:`<p class="send ok">✓ 선생님께 결과를 보냈어요.</p>`,ing:`<p class="send">결과를 보내는 중이에요…</p>`,fail:`<p class="send no">결과를 보내지 못했어요. 인터넷 연결을 확인하고 <button class="btn ghost" id="resend">다시 보내기</button></p>`,off:`<p class="send no">결과 전송이 아직 설정되지 않았어요. 선생님께 알려 주세요.</p>`}[s]||"";
+  $("sum").innerHTML=`<div class="sum pop" id="sumbox"><h2>${U[u].t} 끝!</h2><div class="nums"><div><b>${t.ok1}</b>한 번에 맞힘</div><div><b>${t.ok2}</b>다시 도전해서 맞힘</div><div><b>${t.no}</b>정답 확인한 문제</div><div><b>${t.es}/${t.esMax}</b>서술형 예상 점수</div></div><p style="margin:0">객관식·단답형 ${pts}/${obj}개를 맞혔어요. ${t.no?"색이 빨간 번호를 눌러 해설을 다시 읽어 보세요.":"모두 맞혔어요. 정말 잘했어요!"}</p>${sm}</div>`;
+}
+const CFG=window.QUIZ_CONFIG||{};
+function payload(u){
+  let first=0,second=0,wrong=0;const det=[],es=[];
+  U[u].qs.forEach((x,i)=>{const r=st.r[u+"-"+i];
+    if(x.k==="es"){es.push({no:i+1,ans:r.txt,auto:r.score,found:x.el.map((e,j)=>(r.found[j]?"✓ ":"✗ ")+e.n).join(" / ")});det.push(`${i+1}:서${r.score}`)}
+    else{det.push(`${i+1}:${{ok1:"O",ok2:"△",no:"X"}[r.res]}`);if(r.res==="ok1")first++;else if(r.res==="ok2")second++;else wrong++}});
+  return {ban:st.who.ban,num:st.who.num,unit:U[u].n,obj:first+second,first,second,wrong,detail:det.join(" "),es9:es[0],es10:es[1]};
+}
+async function send(u){
+  if(!CFG.sheetUrl){st.sent[u]="off";draw();return}
+  st.sent[u]="ing";draw();
+  try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload(u))});st.sent[u]="ok"}catch(e){st.sent[u]="fail"}
+  draw();
+}
+let chgArm=false;
+function who(){
+  const w=$("who");
+  w.innerHTML=`<span>${CFG.grade||4}학년 ${st.who.ban}반 ${st.who.num}번</span><button id="chg">${chgArm?"정말 바꿀까요? 이 기기의 기록이 지워져요 (한 번 더 누르기)":"다른 학생으로 바꾸기"}</button>`;
+}
+function draw(){
+  const on=!!st.who;
+  $("login").hidden=on;$("quiz").hidden=!on;$("who").hidden=!on;$("tabs").hidden=!on;
+  if(!on){save();return}
+  who();tabs();prog();card();summary();save();
+  const u=st.u;
+  if(tally(u).done===U[u].qs.length&&!st.sent[u])send(u);
+}
+$("lban").innerHTML=Array.from({length:CFG.maxBan||12},(_,i)=>`<option value="${i+1}">${i+1}반</option>`).join("");
+$("login").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const ban=+$("lban").value,num=+$("lnum").value;
+  if(!(ban>=1)||!Number.isInteger(num)||num<1||num>40){$("lwarn").hidden=false;return}
+  st={who:{ban,num},u:0,q:0,r:{},sent:{}};draw();
+});
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||!st.who)return;
+  if(b.id==="chg"){if(chgArm){chgArm=false;st={u:0,q:0,r:{},sent:{}};$("lnum").value="";draw()}else{chgArm=true;who()}return}
+  if(chgArm){chgArm=false;who()}
+  if(b.id==="resend"){send(st.u);return}
+  const u=st.u,i=st.q,x=U[u].qs[i],r=R(u,i);
+  if(b.dataset.u!==undefined){st.u=+b.dataset.u;st.q=0;draw();return}
+  if(b.dataset.q!==undefined){st.q=+b.dataset.q;draw();return}
+  if(b.dataset.o!==undefined&&!r.done){
+    const j=+b.dataset.o;
+    if(j===x.a){r.done=true;r.res=r.tries?"ok2":"ok1"}else{r.tries++;r.bad.push(j);if(r.tries>=2){r.done=true;r.res="no"}}
+    draw();return;
+  }
+  if(b.id==="esb"){
+    const v=$("esi").value.trim();r.txt=v;
+    if(norm(v).length<10){$("esw").hidden=false;return}
+    r.tries++;r.found=esFound(x,v);const full=x.full||x.el.length;
+    if(r.found.filter(Boolean).length>=full||r.tries>=2){r.done=true;r.score=esScore(x,r.found)}
+    draw();return;
+  }
+  if(b.id==="esg"){r.txt=$("esi").value.trim();r.found=esFound(x,r.txt);r.done=true;r.score=norm(r.txt).length>=10?esScore(x,r.found):0;draw();return}
+  if(b.id==="prev"&&i>0){st.q--;draw();return}
+  if(b.id==="next"){if(i<U[u].qs.length-1){st.q++;draw()}else{summary();const s=$("sumbox");if(s)s.scrollIntoView({behavior:"smooth"});else{const k=U[u].qs.findIndex((y,j)=>!(st.r[u+"-"+j]||{}).done);st.q=k<0?0:k;draw()}}return}
+  if(b.id==="reset"){U[u].qs.forEach((y,j)=>delete st.r[u+"-"+j]);delete st.sent[u];st.q=0;draw();return}
+});
+document.addEventListener("submit",ev=>{
+  if(ev.target.id!=="saf")return;ev.preventDefault();
+  const u=st.u,i=st.q,x=U[u].qs[i],r=R(u,i);if(r.done)return;
+  const v=$("sai").value.trim(),ok=checkSA(x,v);if(ok===null)return;
+  r.txt=v;
+  if(ok){r.done=true;r.res=r.tries?"ok2":"ok1"}else{r.tries++;if(r.tries>=2){r.done=true;r.res="no"}}
+  draw();
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="esi"){R(st.u,st.q).txt=ev.target.value;save()}});
+document.addEventListener("keydown",ev=>{if(ev.target.matches("input,textarea"))return;if(ev.key==="ArrowRight")$("next").click();if(ev.key==="ArrowLeft")$("prev").click()});
+const start=d=>{st=(d&&d.r)?d:(load()||{u:0,q:0,r:{}});st.sent??={};for(const k in st.sent)if(st.sent[k]==="ing")st.sent[k]="fail";if(!U[st.u])st.u=0;draw()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

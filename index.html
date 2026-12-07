@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>국어 4-2 복습 퀴즈</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, soft and cheerful for 4th graders
    IDEA a pastel sticker notebook: each unit a coloured page, emoji stickers mark feedback
    PICTURE the question card itself, large, with a 12-dot sticker strip above it
    COLOUR pink-lilac-sky pastel band, lavender buttons, mint right, rose wrong, butter hints
-   TYPE Jua display + Noto Sans KR text
+   TYPE Jua (배달의민족 주아) everywhere
    LAYOUT band with title and tabs; card centered up to 820px; phone stacks the same */
 :root{color-scheme:light;--bg:#fdf8ff;--ink:#3b3458;--soft:#6f6790;--line:#ebe2fa;--card:#ffffff;--acc:#8a68e0;--accsoft:#efe7ff;--note:#fff6d6;--noteink:#6b5310;--noteedge:#ffd86b;--ok:#2c8a5f;--okbg:#e2f8ed;--okedge:#8fdcb8;--no:#cc4a6c;--nobg:#ffe8ee;--noedge:#ffaac0;--es:#7b5fd6;--esbg:#f1ebff;--esedge:#c9b6ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg) radial-gradient(circle at 1px 1px,#efe5fb 1.2px,transparent 0) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+*{font-synthesis:none}
+body{background:var(--bg) radial-gradient(circle at 1px 1px,#efe5fb 1.2px,transparent 0) 0 0/22px 22px;color:var(--ink);font:17px/1.6 Jua,system-ui,sans-serif;overflow-x:clip}
 .band{background:linear-gradient(115deg,#ffd9e8 0%,#e6dcff 48%,#d3eeff 100%);color:var(--ink);padding:22px max(4vw,16px) 0;border-bottom:2px solid var(--line)}
 .top{max-width:820px;margin:0 auto}
-h1{font:400 clamp(30px,5vw,42px)/1.05 Jua,"Noto Sans KR",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+h1{font:400 clamp(30px,5vw,42px)/1.05 Jua,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
 .sub{margin:0 0 14px;color:var(--soft);font-size:15px}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;font:400 17px Jua,"Noto Sans KR",sans-serif;border:0;border-radius:16px 16px 0 0;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.55);color:var(--ink);cursor:pointer}
+.tabs button{flex:none;font:400 17px Jua,sans-serif;border:0;border-radius:16px 16px 0 0;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.55);color:var(--ink);cursor:pointer}
 .tabs button:hover{background:rgba(255,255,255,.8)}
 .tabs button[aria-selected=true]{background:var(--bg)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b89cff;outline-offset:2px}
 main{max-width:820px;margin:0 auto;padding:18px max(4vw,16px) 48px}
 .prog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;display:grid;place-items:center}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Jua,sans-serif;cursor:pointer;display:grid;place-items:center}
 .dot.cur{border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
 .dot.ok1{background:#c6f0dc;border-color:#86d6b0;color:#1f6b49}
 .dot.ok2{background:#ffeeb0;border-color:#f3cd55;color:#6b5310}
@@ -44,17 +45,17 @@ main{max-width:820px;margin:0 auto;padding:18px max(4vw,16px) 48px}
 .q{font-size:clamp(18px,2.4vw,21px);font-weight:500;margin:0 0 16px;line-height:1.55}
 .ex{background:#f7f2ff;border:1px dashed #d9c9fb;border-radius:14px;padding:10px 14px;margin:-6px 0 16px;font-size:16px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:16px/1.5 Jua,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:52px;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#c3adf5;background:#fbf8ff}
 .opt .m{font:400 20px/1.2 Jua,sans-serif;flex:none;color:var(--acc)}
 .opt.bad{border-color:var(--noedge);background:var(--nobg);text-decoration:line-through;text-decoration-color:var(--no)}
 .opt.good{border-color:var(--okedge);background:var(--okbg);font-weight:700}
 .opt:disabled{cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input[type=text],textarea{font:16px/1.55 "Noto Sans KR",sans-serif;color:var(--ink);background:#fffdff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input[type=text],textarea{font:16px/1.55 Jua,sans-serif;color:var(--ink);background:#fffdff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
 input[type=text]{flex:1 1 220px;width:auto}
 textarea{min-height:130px;resize:vertical}
-.btn{font:400 18px Jua,"Noto Sans KR",sans-serif;border:0;border-radius:14px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 3px 0 #6f50c4}
+.btn{font:400 18px Jua,sans-serif;border:0;border-radius:14px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 3px 0 #6f50c4}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #6f50c4}
 .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn:disabled{opacity:.5;cursor:default}
@@ -90,15 +91,15 @@ textarea{min-height:130px;resize:vertical}
 @keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 .who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-weight:700}
-.who button{font:500 14px "Noto Sans KR",sans-serif;color:var(--ink);background:rgba(255,255,255,.65);border:1px solid #fff;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
+.who button{font:500 14px Jua,sans-serif;color:var(--ink);background:rgba(255,255,255,.65);border:1px solid #fff;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
 .login{max-width:520px;margin:10px auto}
 .login h2{font:400 28px/1.2 Jua,sans-serif;margin:0 0 6px}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
-.lrow select,.lrow input{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:#fffdff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
+.lrow select,.lrow input{font:16px Jua,sans-serif;color:var(--ink);background:#fffdff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
 .lrow input{width:7em}
 .hh{font:400 28px/1.2 Jua,sans-serif;margin:4px 0 6px}
 .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.unit{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;font:15px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--uc,#fff);border:2px solid rgba(255,255,255,.9);border-radius:22px;padding:18px 16px 16px;cursor:pointer;box-shadow:0 5px 0 var(--ue,#e6dcf7)}
+.unit{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;font:15px/1.5 Jua,sans-serif;color:var(--ink);background:var(--uc,#fff);border:2px solid rgba(255,255,255,.9);border-radius:22px;padding:18px 16px 16px;cursor:pointer;box-shadow:0 5px 0 var(--ue,#e6dcf7)}
 .unit:hover{transform:translateY(-2px)}
 .unit .ue{position:absolute;top:12px;right:14px;font-size:34px;line-height:1}
 .unit .un{font:400 22px/1.1 Jua,sans-serif;color:var(--ink)}
@@ -108,7 +109,7 @@ textarea{min-height:130px;resize:vertical}
 .bar i{display:block;height:100%;background:#7fd3ad;border-radius:99px}
 .ust{font-weight:700;font-size:14px}
 .ust.ok{color:var(--ok)}
-.back{font:500 15px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;margin-bottom:12px}
+.back{font:500 15px Jua,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;margin-bottom:12px}
 .send{margin:12px 0 0;font-weight:700}
 .send.ok{color:var(--ok)}
 .send.no{color:var(--no)}

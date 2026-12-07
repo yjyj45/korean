@@ -225,7 +225,9 @@ const norm=s=>s.replace(/[\s.,!?~'"“”‘’()·\-]/g,"");
 let st;
 const KEY="kor42quiz";
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const skey=w=>KEY+":"+w.ban+"-"+w.num;
+const save=()=>{try{const j=JSON.stringify(st);localStorage.setItem(KEY,j);if(st.who)localStorage.setItem(skey(st.who),j)}catch(e){}};
+const loadStu=w=>{try{const d=JSON.parse(localStorage.getItem(skey(w)));return d&&d.r?d:null}catch(e){return null}};
 const R=(u,q)=>(st.r[u+"-"+q]??={tries:0,done:false,res:"",bad:[],txt:"",found:[],score:0});
 function checkSA(x,v){
   const n=norm(v);if(!n)return null;
@@ -314,10 +316,9 @@ async function send(u){
   try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload(u))});st.sent[u]="ok"}catch(e){st.sent[u]="fail"}
   draw();
 }
-let chgArm=false;
 function who(){
   const w=$("who");
-  w.innerHTML=`<span>👤 ${CFG.grade||4}학년 ${st.who.ban}반 ${st.who.num}번</span><button id="chg">${chgArm?"정말 바꿀까요? 이 기기의 기록이 지워져요 (한 번 더 누르기)":"다른 학생으로 바꾸기"}</button>`;
+  w.innerHTML=`<span>👤 ${CFG.grade||4}학년 ${st.who.ban}반 ${st.who.num}번</span><button id="chg">다른 학생으로 바꾸기</button>`;
 }
 function draw(){
   const on=!!st.who;
@@ -335,12 +336,14 @@ $("login").addEventListener("submit",ev=>{
   ev.preventDefault();
   const ban=+$("lban").value,num=+$("lnum").value;
   if(!(ban>=1)||!Number.isInteger(num)||num<1||num>40){$("lwarn").hidden=false;return}
-  st={who:{ban,num},view:"home",u:0,q:0,r:{},sent:{}};draw();
+  const old=loadStu({ban,num});
+  if(old){st=old;st.who={ban,num};st.view="home";st.sent??={};for(const k in st.sent)if(st.sent[k]==="ing")st.sent[k]="fail";if(!U[st.u])st.u=0}
+  else st={who:{ban,num},view:"home",u:0,q:0,r:{},sent:{}};
+  draw();
 });
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b||!st.who)return;
-  if(b.id==="chg"){if(chgArm){chgArm=false;st={u:0,q:0,r:{},sent:{}};$("lnum").value="";draw()}else{chgArm=true;who()}return}
-  if(chgArm){chgArm=false;who()}
+  if(b.id==="chg"){save();st={u:0,q:0,r:{},sent:{}};$("lnum").value="";draw();return}
   if(b.id==="resend"){send(st.u);return}
   if(b.id==="tabhome"||b.id==="gohome"){st.view="home";draw();window.scrollTo(0,0);return}
   if(b.dataset.u!==undefined){openUnit(+b.dataset.u);return}

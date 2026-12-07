@@ -91,6 +91,18 @@ textarea{min-height:130px;resize:vertical}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
 .lrow select,.lrow input{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
 .lrow input{width:7em}
+.hh{font:400 28px/1.2 Jua,sans-serif;margin:4px 0 6px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.unit{display:flex;flex-direction:column;gap:8px;text-align:left;font:15px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.unit:hover{border-color:var(--band)}
+.unit .un{font:400 24px/1.1 Jua,sans-serif;color:var(--band)}
+.unit .ut{font:400 19px/1.2 Jua,sans-serif}
+.unit .uw{color:var(--soft);font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.ust{font-weight:700;font-size:14px}
+.ust.ok{color:var(--ok)}
+.back{font:500 15px "Noto Sans KR",sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;margin-bottom:12px}
 .send{margin:12px 0 0;font-weight:700}
 .send.ok{color:var(--ok)}
 .send.no{color:var(--no)}
@@ -115,7 +127,13 @@ textarea{min-height:130px;resize:vertical}
 <p class="warn" id="lwarn" hidden>반과 번호를 바르게 써 주세요.</p>
 <button class="btn" style="margin-top:14px">시작하기</button>
 </form>
+<section id="home" hidden>
+<h2 class="hh">어느 단원을 풀까요?</h2>
+<p class="small" style="margin-top:0">풀고 싶은 단원부터 골라요. 단원 안에서도 번호를 눌러 원하는 문제로 바로 갈 수 있어요.</p>
+<div class="units" id="units"></div>
+</section>
 <div id="quiz" hidden>
+<button class="back" id="gohome">← 단원 목록</button>
 <div class="prog" id="prog"></div>
 <p class="tally" id="tally"></p>
 <section class="card" id="card" aria-live="polite"></section>
@@ -209,8 +227,22 @@ function checkSA(x,v){
 }
 function esFound(x,v){const n=norm(v);return x.el.map(e=>e.k.some(k=>n.includes(norm(k))))}
 function esScore(x,f){const c=f.filter(Boolean).length,full=x.full||x.el.length;return c>=full?3:c>=1?2:1}
+const W=["『심청전』, 「스펀지 교실」, 「언제나 다정 죽집」, 의견이 다른 두 글","「한글이 과학적인 문자인 까닭」, 헐버트, 보고하는 글","토의하기, 제안하는 글 쓰기","「기뻐의 비밀」, 「네 생각을 솔직히 말해」, 「화살나무를 아시나요?」","온라인 대화 예절, 편지 쓰기"];
 function tabs(){
-  $("tabs").innerHTML=U.map((u,i)=>`<button role="tab" aria-selected="${i===st.u}" data-u="${i}">${u.n}</button>`).join("");
+  const home=st.view==="home";
+  $("tabs").innerHTML=`<button role="tab" aria-selected="${home}" id="tabhome">단원 목록</button>`+U.map((u,i)=>`<button role="tab" aria-selected="${!home&&i===st.u}" data-u="${i}">${u.n}</button>`).join("");
+}
+function units(){
+  $("units").innerHTML=U.map((u,i)=>{
+    const t=tally(i),n=u.qs.length,pct=Math.round(t.done/n*100),fin=t.done===n;
+    const s=fin?`다 풀었어요 · ${t.ok1+t.ok2+t.es}점 / 16점${st.sent[i]==="ok"?" · 결과 보냄 ✓":""}`:t.done?`${t.done}/${n} 풀었어요 · 이어서 풀기`:"아직 안 풀었어요";
+    return `<button class="unit" data-u="${i}"><span class="un">${u.n}</span><span class="ut">${u.t.replace(u.n+" ","")}</span><span class="uw">${W[i]}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="ust ${fin?"ok":""}">${s}</span></button>`;
+  }).join("");
+}
+function openUnit(u){
+  st.u=u;st.view="quiz";
+  const k=U[u].qs.findIndex((y,j)=>!(st.r[u+"-"+j]||{}).done);
+  st.q=k<0?0:k;draw();window.scrollTo(0,0);
 }
 function prog(){
   const u=st.u;
@@ -281,9 +313,12 @@ function who(){
 }
 function draw(){
   const on=!!st.who;
-  $("login").hidden=on;$("quiz").hidden=!on;$("who").hidden=!on;$("tabs").hidden=!on;
+  const home=on&&st.view==="home";
+  $("login").hidden=on;$("home").hidden=!home;$("quiz").hidden=!on||home;$("who").hidden=!on;$("tabs").hidden=!on;
   if(!on){save();return}
-  who();tabs();prog();card();summary();save();
+  who();tabs();
+  if(home)units();else{prog();card();summary()}
+  save();
   const u=st.u;
   if(tally(u).done===U[u].qs.length&&!st.sent[u])send(u);
 }
@@ -292,15 +327,17 @@ $("login").addEventListener("submit",ev=>{
   ev.preventDefault();
   const ban=+$("lban").value,num=+$("lnum").value;
   if(!(ban>=1)||!Number.isInteger(num)||num<1||num>40){$("lwarn").hidden=false;return}
-  st={who:{ban,num},u:0,q:0,r:{},sent:{}};draw();
+  st={who:{ban,num},view:"home",u:0,q:0,r:{},sent:{}};draw();
 });
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b||!st.who)return;
   if(b.id==="chg"){if(chgArm){chgArm=false;st={u:0,q:0,r:{},sent:{}};$("lnum").value="";draw()}else{chgArm=true;who()}return}
   if(chgArm){chgArm=false;who()}
   if(b.id==="resend"){send(st.u);return}
+  if(b.id==="tabhome"||b.id==="gohome"){st.view="home";draw();window.scrollTo(0,0);return}
+  if(b.dataset.u!==undefined){openUnit(+b.dataset.u);return}
+  if(st.view==="home")return;
   const u=st.u,i=st.q,x=U[u].qs[i],r=R(u,i);
-  if(b.dataset.u!==undefined){st.u=+b.dataset.u;st.q=0;draw();return}
   if(b.dataset.q!==undefined){st.q=+b.dataset.q;draw();return}
   if(b.dataset.o!==undefined&&!r.done){
     const j=+b.dataset.o;

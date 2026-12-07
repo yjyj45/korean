@@ -3,7 +3,7 @@
 //           (https://script.google.com/macros/s/..../exec 형태)
 // grade: 학년, maxBan: 반 고르기 목록에 보일 반의 수
 window.QUIZ_CONFIG = {
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbyVDLFdnNX9MNigKOT1k0m-g0HX3OQ4esqdVjz7T8nJ_1C2oex7xLHobi9Wol7JkCx39g/exec",
   grade: 4,
   maxBan: 12
 };
